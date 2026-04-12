@@ -70,7 +70,7 @@ resource "azurerm_linux_virtual_machine" "lead" {
   name                            = "vm-techsprint-lead"
   location                        = var.location
   resource_group_name             = azurerm_resource_group.lead.name
-  size                            = "Standard_B2s_v2"
+  size                            = "Standard_B1s"
   admin_username                  = "azureuser"
   admin_password                  = var.admin_password
   disable_password_authentication = false

@@ -53,7 +53,7 @@ module "developer" {
   jumphost_vnet_id             = module.jumphost.jumphost_vnet_id
   jumphost_vnet_name           = module.jumphost.jumphost_vnet_name
   jumphost_resource_group_name = module.jumphost.jumphost_resource_group_name
-  enable_second_moodle = each.key == "lukalukic" ? true : false
+  enable_second_moodle = false
 }
 
 module "devops_lead" {

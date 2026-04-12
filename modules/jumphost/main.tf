@@ -82,7 +82,7 @@ resource "azurerm_linux_virtual_machine" "jumphost" {
   name                            = "vm-techsprint-jumphost"
   location                        = var.location
   resource_group_name             = azurerm_resource_group.jumphost.name
-  size                            = "Standard_B2s_v2"
+  size                            = "Standard_B1s"
   admin_username                  = "azureuser"
   admin_password                  = var.admin_password
   disable_password_authentication = false

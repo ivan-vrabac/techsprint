@@ -141,7 +141,7 @@ resource "azurerm_network_interface" "moodle2" {
 
 resource "azurerm_network_interface_security_group_association" "moodle2" {
   count                     = var.enable_second_moodle ? 1 : 0
-  network_interface_id      = azurerm_network_interface.moodle2.id
+  network_interface_id      = azurerm_network_interface.moodle2[0].id
   network_security_group_id = azurerm_network_security_group.dev.id
 }
 
@@ -150,7 +150,7 @@ resource "azurerm_linux_virtual_machine" "moodle1" {
   name                            = "vm-techsprint-${var.ime}${var.prezime}-moodle1"
   location                        = var.location
   resource_group_name             = azurerm_resource_group.dev.name
-  size                            = "Standard_B1ms"
+  size                            = "Standard_B2s_v2"
   admin_username                  = "azureuser"
   admin_password                  = var.admin_password
   disable_password_authentication = false
@@ -196,11 +196,11 @@ resource "azurerm_linux_virtual_machine" "moodle2" {
   name                            = "vm-techsprint-${var.ime}${var.prezime}-moodle2"
   location                        = var.location
   resource_group_name             = azurerm_resource_group.dev.name
-  size                            = "Standard_B1ms"
+  size                            = "Standard_B2s_v2"
   admin_username                  = "azureuser"
   admin_password                  = var.admin_password
   disable_password_authentication = false
-  network_interface_ids           = [azurerm_network_interface.moodle2.id]
+  network_interface_ids           = [azurerm_network_interface.moodle2[0].id]
   tags                            = var.tags
 
   os_disk {
@@ -232,8 +232,8 @@ resource "azurerm_managed_disk" "moodle2_data" {
 
 resource "azurerm_virtual_machine_data_disk_attachment" "moodle2_data" {
   count               = var.enable_second_moodle ? 1 : 0
-  managed_disk_id    = azurerm_managed_disk.moodle2_data.id
-  virtual_machine_id = azurerm_linux_virtual_machine.moodle2.id
+  managed_disk_id    = azurerm_managed_disk.moodle2_data[0].id
+  virtual_machine_id = azurerm_linux_virtual_machine.moodle2[0].id
   lun                = 0
   caching            = "ReadWrite"
 }
@@ -338,7 +338,7 @@ resource "azurerm_network_interface_backend_address_pool_association" "moodle1" 
 
 resource "azurerm_network_interface_backend_address_pool_association" "moodle2" {
   count               = var.enable_second_moodle ? 1 : 0
-  network_interface_id    = azurerm_network_interface.moodle2.id
+  network_interface_id    = azurerm_network_interface.moodle2[0].id
   ip_configuration_name   = "ipconfig-moodle2"
   backend_address_pool_id = azurerm_lb_backend_address_pool.moodle.id
 }
