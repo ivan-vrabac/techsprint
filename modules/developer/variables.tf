@@ -49,3 +49,8 @@ variable "jumphost_resource_group_name" {
   type        = string
   description = "Resource group jumphost-a za peering"
 }
+
+variable "enable_second_moodle" {
+  type    = bool
+  default = true
+}

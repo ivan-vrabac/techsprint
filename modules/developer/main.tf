@@ -126,6 +126,7 @@ resource "azurerm_network_interface_security_group_association" "moodle1" {
 
 # NIC za Moodle VM 2
 resource "azurerm_network_interface" "moodle2" {
+  count               = var.enable_second_moodle ? 1 : 0
   name                = "nic-techsprint-${var.ime}${var.prezime}-moodle2"
   location            = var.location
   resource_group_name = azurerm_resource_group.dev.name
@@ -139,6 +140,7 @@ resource "azurerm_network_interface" "moodle2" {
 }
 
 resource "azurerm_network_interface_security_group_association" "moodle2" {
+  count                     = var.enable_second_moodle ? 1 : 0
   network_interface_id      = azurerm_network_interface.moodle2.id
   network_security_group_id = azurerm_network_security_group.dev.id
 }
@@ -190,6 +192,7 @@ resource "azurerm_virtual_machine_data_disk_attachment" "moodle1_data" {
 
 # Moodle VM 2
 resource "azurerm_linux_virtual_machine" "moodle2" {
+  count               = var.enable_second_moodle ? 1 : 0
   name                            = "vm-techsprint-${var.ime}${var.prezime}-moodle2"
   location                        = var.location
   resource_group_name             = azurerm_resource_group.dev.name
@@ -217,6 +220,7 @@ resource "azurerm_linux_virtual_machine" "moodle2" {
 
 # Data disk za Moodle VM 2
 resource "azurerm_managed_disk" "moodle2_data" {
+  count               = var.enable_second_moodle ? 1 : 0
   name                 = "datadisk-techsprint-${var.ime}${var.prezime}-moodle2"
   location             = var.location
   resource_group_name  = azurerm_resource_group.dev.name
@@ -227,6 +231,7 @@ resource "azurerm_managed_disk" "moodle2_data" {
 }
 
 resource "azurerm_virtual_machine_data_disk_attachment" "moodle2_data" {
+  count               = var.enable_second_moodle ? 1 : 0
   managed_disk_id    = azurerm_managed_disk.moodle2_data.id
   virtual_machine_id = azurerm_linux_virtual_machine.moodle2.id
   lun                = 0
@@ -332,6 +337,7 @@ resource "azurerm_network_interface_backend_address_pool_association" "moodle1" 
 }
 
 resource "azurerm_network_interface_backend_address_pool_association" "moodle2" {
+  count               = var.enable_second_moodle ? 1 : 0
   network_interface_id    = azurerm_network_interface.moodle2.id
   ip_configuration_name   = "ipconfig-moodle2"
   backend_address_pool_id = azurerm_lb_backend_address_pool.moodle.id

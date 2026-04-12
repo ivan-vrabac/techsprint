@@ -15,7 +15,7 @@ output "moodle1_private_ip" {
 }
 
 output "moodle2_private_ip" {
-  value = azurerm_network_interface.moodle2.private_ip_address
+  value = var.enable_second_moodle ? azurerm_network_interface.moodle2[0].private_ip_address : null
 }
 
 output "lb_private_ip" {
